@@ -1,0 +1,38 @@
+generator client {
+  provider = "prisma-client"
+  output   = "../generated/prisma"
+}
+
+datasource db {
+  provider = "postgresql"
+}
+
+enum Genero {
+  acao
+  comedia
+  drama
+  ficcao
+  terror
+}
+
+enum Classificacao {
+  LIVRE @map("livre")
+  C10   @map("10")
+  C12   @map("12")
+  C14   @map("14")
+  C16   @map("16")
+  C18   @map("18")
+}
+
+model Filme {
+  id            Int           @id @default(autoincrement())
+  titulo        String        @db.VarChar(100)
+  sinopse       String
+  genero        Genero
+  classificacao Classificacao
+  duracao       Int
+  dataEstreia   DateTime
+  imagem        String?
+  @@map("filmes")
+}
+
